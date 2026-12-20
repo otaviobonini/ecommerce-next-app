@@ -12,13 +12,9 @@ export default async function CatalogoPage() {
   return (
     <div>
       <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-8">
-        <span className="text-xs font-medium tracking-[0.2em] uppercase text-muted-foreground">
-          Coleção
-        </span>
-        <h1 className="font-bold text-4xl md:text-5xl tracking-tight">
+        <h1 className="text-3xl font-bold md:text-4xl">
           Catálogo
         </h1>
-        <div className="mt-2 h-[3px] w-12 rounded-full bg-primary" />
       </div>
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 pb-8 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
         {products.map((product) => (

@@ -16,11 +16,7 @@ export default async function CategoryPage({
   return (
     <div>
       <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-8">
-        <span className="text-xs font-medium tracking-[0.2em] uppercase text-muted-foreground">
-          Categoria
-        </span>
-
-        <h1 className="font-bold text-4xl md:text-5xl tracking-tight">
+        <h1 className="text-3xl font-bold md:text-4xl">
           {categoryName ?? "Categoria"}
         </h1>
 
@@ -30,8 +26,6 @@ export default async function CategoryPage({
             ? "produto encontrado"
             : "produtos encontrados"}
         </p>
-
-        <div className="mt-2 h-[3px] w-12 rounded-full bg-primary" />
       </div>
 
       {products.length === 0 ? (

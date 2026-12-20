@@ -56,7 +56,7 @@ export default async function RootLayout({
                   <div id="address-modal"></div>
                   <div id="admin-modal"></div>
                   <header className="bg-black text-white">
-                    <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 md:py-4">
+                    <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-4 px-4 pb-4 pt-5 md:py-5">
                       {/* Esquerda: menu mobile + logo */}
                       <div className="flex items-center gap-2 md:order-1">
                         <MobileMenu></MobileMenu>
