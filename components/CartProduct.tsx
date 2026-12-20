@@ -25,9 +25,9 @@ export default function CartProduct({
 
   return (
     <li id={productId.toString()} className="flex gap-4 py-4">
-      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-100">
+      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-50 ring-1 ring-black/5">
         {img && (
-          <Image src={img} alt="" fill sizes="80px" className="object-cover" />
+          <Image src={img} alt="" fill sizes="80px" className="object-contain p-1.5" />
         )}
       </div>
 
