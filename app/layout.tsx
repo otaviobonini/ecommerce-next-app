@@ -55,28 +55,32 @@ export default async function RootLayout({
                   <div id="auth-modal"></div>
                   <div id="address-modal"></div>
                   <div id="admin-modal"></div>
-                  <div className="bg-black flex flex-col ">
-                    <nav className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 text-white">
+                  <header className="bg-black text-white">
+                    <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 md:py-4">
                       {/* Esquerda: menu mobile + logo */}
-                      <div className="flex items-center align-middle gap-1 md:order-1 p-4">
+                      <div className="flex items-center gap-2 md:order-1">
                         <MobileMenu></MobileMenu>
-                        <Link href="/" className="flex items-center">
+                        <Link href="/" className="flex items-center" aria-label="Faciliteei, página inicial">
                           <Image
                             height={500}
                             width={500}
                             src={Logo}
                             alt="Faciliteei"
-                            className="h-24 w-auto -translate-y-2 lg:h-38 md:mb-8"
+                            priority
+                            className="h-14 w-auto md:h-16 lg:h-[72px]"
                           />
                         </Link>
                       </div>
 
                       {/* Direita: ações (no mobile ml-auto empurra pra direita) */}
-                      <div className="ml-auto flex items-center gap-4 lg:gap-6 lg:text-lg md:order-3">
-                        <Link className="flex items-center gap-2" href="/">
-                          <FontAwesomeIcon className="h-6 w-6" icon={faTruck} />
+                      <div className="ml-auto flex items-center gap-5 text-sm md:order-3 lg:gap-7 lg:text-base">
+                        <Link
+                          className="flex items-center gap-2 transition-colors hover:text-purple-300"
+                          href="/orders"
+                        >
+                          <FontAwesomeIcon className="h-5 w-5" icon={faTruck} />
                           <span className="hidden lg:inline">
-                            Rastrear seu pedido
+                            Rastrear pedido
                           </span>
                         </Link>
 
@@ -93,31 +97,48 @@ export default async function RootLayout({
 
                       {/* Busca: por último no DOM -> quebra pra própria linha no mobile;
                           no desktop, order-2 puxa pro meio e flex-1 ocupa todo o espaço livre */}
-                      <div className="w-full mb-4 md:mb-0 min-w-0 md:order-2 md:w-auto md:flex-1">
+                      <div className="w-full min-w-0 md:order-2 md:w-auto md:flex-1">
                         <InputComponent></InputComponent>
                       </div>
                     </nav>
 
-                    <ul className="gap-10 ml-auto mr-auto p-6 text-white hidden sm:flex">
-                      <Link
-                        href="/"
-                        className="flex items-center gap-2 text-white"
-                      >
-                        <FontAwesomeIcon icon={faBars} className="w-5 h-5" />
-                        <span>Menu</span>
-                      </Link>
-                      <Link href="/catalogo">Catálogo</Link>
-                      <Link href="/contato">Entrar em contato</Link>
-                    </ul>
-                  </div>
+                    <div className="hidden border-t border-white/10 sm:block">
+                      <ul className="mx-auto flex max-w-7xl items-center justify-center gap-10 px-4 py-3 text-sm">
+                        <li>
+                          <Link
+                            href="/catalogo"
+                            className="flex items-center gap-2 transition-colors hover:text-purple-300"
+                          >
+                            <FontAwesomeIcon icon={faBars} className="h-4 w-4" />
+                            <span>Todas as categorias</span>
+                          </Link>
+                        </li>
+                        <li>
+                          <Link className="transition-colors hover:text-purple-300" href="/catalogo">
+                            Catálogo
+                          </Link>
+                        </li>
+                        <li>
+                          <Link className="transition-colors hover:text-purple-300" href="/bestseller">
+                            Mais vendidos
+                          </Link>
+                        </li>
+                        <li>
+                          <Link className="transition-colors hover:text-purple-300" href="/contato">
+                            Entrar em contato
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  </header>
 
                   {children}
 
-                  <footer className="bg-black text-white px-6 py-10 mt-16 ">
+                  <footer className="mt-16 bg-black px-6 pt-12 text-white">
                     <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
                       {/* Atendimento */}
                       <div>
-                        <h2 className="font-bold text-lg mb-4">
+                        <h2 className="mb-4 text-sm font-bold tracking-wider text-white">
                           ATENDIMENTO AO CLIENTE
                         </h2>
 
@@ -148,7 +169,7 @@ export default async function RootLayout({
 
                       {/* Departamentos */}
                       <div>
-                        <h2 className="font-bold text-lg mb-4">
+                        <h2 className="mb-4 text-sm font-bold tracking-wider text-white">
                           DEPARTAMENTOS
                         </h2>
 
@@ -168,7 +189,7 @@ export default async function RootLayout({
 
                       {/* Informações */}
                       <div>
-                        <h2 className="font-bold text-lg mb-4">
+                        <h2 className="mb-4 text-sm font-bold tracking-wider text-white">
                           INFORMAÇÕES IMPORTANTES
                         </h2>
 
@@ -201,6 +222,9 @@ export default async function RootLayout({
                           </li>
                         </ul>
                       </div>
+                    </div>
+                    <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 py-6 text-center text-sm text-gray-400">
+                      © {new Date().getFullYear()} Faciliteei. Todos os direitos reservados.
                     </div>
                   </footer>
                 </AdminProvider>
