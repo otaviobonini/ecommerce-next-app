@@ -32,9 +32,6 @@ export default function Product({ img, name, price, productId }: productsType) {
         <p className="mt-auto text-lg font-bold text-gray-950 md:text-xl">
           {formatPrice(price)}
         </p>
-        <span className="text-xs font-semibold text-brand opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          Ver produto →
-        </span>
       </div>
     </Link>
   );

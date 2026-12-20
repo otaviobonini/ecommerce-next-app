@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Image from "next/image";
-import Logo from "@/public/Logo.png";
+import Logo from "@/public/logo-header.png";
 import MobileMenu from "@/components/MobileMenu";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -62,12 +62,10 @@ export default async function RootLayout({
                         <MobileMenu></MobileMenu>
                         <Link href="/" className="flex items-center" aria-label="Faciliteei, página inicial">
                           <Image
-                            height={500}
-                            width={500}
                             src={Logo}
                             alt="Faciliteei"
                             priority
-                            className="h-14 w-auto md:h-16 lg:h-[72px]"
+                            className="h-10 w-auto md:h-11 lg:h-12"
                           />
                         </Link>
                       </div>
@@ -134,8 +132,8 @@ export default async function RootLayout({
 
                   {children}
 
-                  <footer className="mt-16 bg-black px-6 pt-12 text-white">
-                    <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
+                  <footer className="mt-16 bg-black pt-12 text-white">
+                    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 md:grid-cols-3">
                       {/* Atendimento */}
                       <div>
                         <h2 className="mb-4 text-sm font-bold tracking-wider text-white">
@@ -223,7 +221,7 @@ export default async function RootLayout({
                         </ul>
                       </div>
                     </div>
-                    <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 py-6 text-center text-sm text-gray-400">
+                    <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 px-4 py-6 text-center text-sm text-gray-400">
                       © {new Date().getFullYear()} Faciliteei. Todos os direitos reservados.
                     </div>
                   </footer>
