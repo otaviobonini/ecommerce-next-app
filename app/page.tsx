@@ -26,7 +26,7 @@ export default async function HomePage() {
         <h2 id="departamentos" className="mb-4 text-lg font-bold md:text-2xl">
           Departamentos
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+        <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 scrollbar-hide md:gap-8 lg:justify-between">
           {categories.map((category) => (
             <Categoria
               categoryId={category.categoryId}

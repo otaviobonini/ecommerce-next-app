@@ -34,7 +34,6 @@ export default function ProductDisplay({
   productPrice,
   productDescription = "",
   stock,
-  isFeatured,
   images,
 }: ProductDisplayInterface) {
   const [counter, setCounter] = useState(1);
@@ -67,9 +66,9 @@ export default function ProductDisplay({
       {/* Fotos */}
       <div className="md:sticky md:top-6 md:self-start">
         {selectedImage && (
-          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-white shadow-sm">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gray-100">
             <Image
-              className="object-contain p-8"
+              className="object-cover"
               src={selectedImage.url}
               alt={productName}
               fill
@@ -80,7 +79,7 @@ export default function ProductDisplay({
           </div>
         )}
         {gallery.length > 1 && (
-          <div className="mt-4 flex gap-3 overflow-x-auto pb-1 scrollbar-hide">
+          <div className="mt-3 flex gap-2 overflow-x-auto p-0.5 scrollbar-hide">
             {gallery.map((image, index) => (
               <button
                 key={image.imageId}
@@ -88,10 +87,10 @@ export default function ProductDisplay({
                 onClick={() => setSelectedImage(image)}
                 aria-label={`Ver foto ${index + 1}`}
                 aria-pressed={selectedImage?.imageId === image.imageId}
-                className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white transition ${
+                className={`relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-gray-100 transition md:h-20 md:w-20 ${
                   selectedImage?.imageId === image.imageId
-                    ? "ring-2 ring-brand"
-                    : "ring-1 ring-black/5 hover:ring-black/20"
+                    ? "border-black"
+                    : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >
                 <Image
@@ -99,7 +98,7 @@ export default function ProductDisplay({
                   alt=""
                   fill
                   sizes="80px"
-                  className="object-contain p-2"
+                  className="object-cover"
                   onError={() => markFailed(image.imageId)}
                 />
               </button>
@@ -110,11 +109,6 @@ export default function ProductDisplay({
 
       {/* Informações */}
       <div className="flex flex-col">
-        {isFeatured && (
-          <span className="mb-3 w-fit rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand">
-            Mais vendido
-          </span>
-        )}
         <h1 className="text-2xl font-bold leading-tight md:text-3xl">
           {productName}
         </h1>
@@ -123,33 +117,26 @@ export default function ProductDisplay({
           {formatPrice(productPrice)}
         </p>
 
-        <p
-          className={`mt-2 flex items-center gap-2 text-sm font-medium ${
-            inStock ? "text-emerald-700" : "text-red-600"
-          }`}
-        >
-          <span
-            className={`h-2 w-2 rounded-full ${inStock ? "bg-emerald-500" : "bg-red-500"}`}
-          />
+        <p className={`mt-1 text-sm ${inStock ? "text-gray-500" : "font-medium text-red-600"}`}>
           {inStock
             ? stock <= 5
-              ? `Últimas ${stock} unidades`
-              : "Em estoque"
+              ? `Restam ${stock} unidades`
+              : "Disponível em estoque"
             : "Fora de estoque"}
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <div className="flex h-12 items-center justify-between rounded-xl border border-gray-300 bg-white sm:w-36">
+        <div className="mt-8 flex gap-3">
+          <div className="flex h-12 w-28 shrink-0 items-center justify-between rounded-xl border border-gray-300 bg-white">
             <button
               type="button"
               aria-label="Diminuir quantidade"
               disabled={counter <= 1}
               onClick={() => setCounter((prev) => Math.max(1, prev - 1))}
-              className="flex h-full w-12 cursor-pointer items-center justify-center rounded-l-xl text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-full w-9 cursor-pointer items-center justify-center rounded-l-xl text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FontAwesomeIcon icon={faMinus} className="h-3 w-3" />
             </button>
-            <span className="min-w-8 text-center font-semibold" aria-live="polite">
+            <span className="text-center font-semibold" aria-live="polite">
               {counter}
             </span>
             <button
@@ -157,7 +144,7 @@ export default function ProductDisplay({
               aria-label="Aumentar quantidade"
               disabled={!inStock || counter >= stock}
               onClick={() => setCounter((prev) => Math.min(stock, prev + 1))}
-              className="flex h-full w-12 cursor-pointer items-center justify-center rounded-r-xl text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-full w-9 cursor-pointer items-center justify-center rounded-r-xl text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <FontAwesomeIcon icon={faPlus} className="h-3 w-3" />
             </button>
@@ -173,20 +160,20 @@ export default function ProductDisplay({
           </Button>
         </div>
 
-        <ul className="mt-6 grid gap-3 rounded-2xl bg-white p-4 text-sm text-gray-700 sm:grid-cols-2">
+        <ul className="mt-5 flex flex-col gap-2 text-sm text-gray-600">
           <li className="flex items-center gap-3">
-            <FontAwesomeIcon icon={faTruckFast} className="h-4 w-4 text-brand" />
+            <FontAwesomeIcon icon={faTruckFast} className="h-4 w-4 text-gray-400" />
             Frete grátis para todo o Brasil
           </li>
           <li className="flex items-center gap-3">
-            <FontAwesomeIcon icon={faShieldHalved} className="h-4 w-4 text-brand" />
+            <FontAwesomeIcon icon={faShieldHalved} className="h-4 w-4 text-gray-400" />
             Compra segura
           </li>
         </ul>
 
         {productDescription && (
-          <section className="mt-10">
-            <h2 className="mb-3 text-lg font-bold">Descrição</h2>
+          <section className="mt-8 border-t border-black/10 pt-6">
+            <h2 className="mb-2 font-semibold">Descrição do produto</h2>
             <p className="leading-relaxed whitespace-pre-line text-gray-700">
               {productDescription}
             </p>
