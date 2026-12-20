@@ -14,19 +14,25 @@ export default function Product({ img, name, price, productId }: productsType) {
     <Link
       href={`/product/${productId}`}
       id={productId}
-      className="shrink-0 group p-4 max-w-fit hover:-translate-y-1
-mb-8 mt-4 border border-gray-200
-  rounded-lg transition-all duration-300  flex flex-col "
+      className="group flex w-full flex-col overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl"
     >
-      <Image
-        src={img}
-        width={200}
-        height={100}
-        alt={name}
-        className="md:h-48 md:w-48 w-36 h-36 group-hover:border-blue-600 border-2 border-gray-200 group-hover:shadow-lg rounded-lg lg:h-64 lg:w-64"
-      ></Image>
-      <h1 className=" text-gray-400 py-4">{name}</h1>
-      <p className="text-xl font-bold ">{formatPrice(price)}</p>
+      <div className="relative aspect-square w-full overflow-hidden bg-gray-100">
+        <Image
+          src={img}
+          fill
+          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+          alt={name}
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <h3 className="line-clamp-2 min-h-[2.5rem] text-sm leading-5 text-gray-700 md:text-base md:leading-6 md:min-h-[3rem]">
+          {name}
+        </h3>
+        <p className="mt-auto text-lg font-bold text-gray-950 md:text-xl">
+          {formatPrice(price)}
+        </p>
+      </div>
     </Link>
   );
 }

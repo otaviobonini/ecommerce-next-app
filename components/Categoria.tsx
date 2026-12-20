@@ -15,26 +15,21 @@ export default function Categoria({
   return (
     <Link
       href={`/category/${categoryId}?categoryName=${category}`}
-      className="gap-4 items-center hover:-translate-y-1
-shrink-0 flex flex-col group  rounded-lg transition-all duration-300 p-4"
+      className="group flex shrink-0 snap-start flex-col items-center gap-3 rounded-2xl p-2 transition-transform duration-300 hover:-translate-y-1"
     >
-      <Image
-        src={img}
-        alt={category}
-        width={400}
-        height={400}
-        className="  h-32 w-32
-  md:h-48 md:w-48
-  rounded-full
-  border-2
-  border-gray-200
-  group-hover:border-blue-600
-  transition-colors
-  group-hover:shadow-lg 
-  object-cover"
-      />
+      <span className="relative block h-24 w-24 overflow-hidden rounded-full bg-white ring-2 ring-white shadow-sm transition duration-300 group-hover:shadow-lg group-hover:ring-brand sm:h-28 sm:w-28 md:h-36 md:w-36">
+        <Image
+          src={img}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 144px, 112px"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </span>
 
-      <h1 className="mt-2 text-center font-medium">{category}</h1>
+      <span className="text-center text-sm font-medium text-gray-800 transition-colors group-hover:text-brand md:text-base">
+        {category}
+      </span>
     </Link>
   );
 }

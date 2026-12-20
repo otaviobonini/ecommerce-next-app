@@ -34,11 +34,15 @@ export default function Carrinho() {
   }
   return (
     <>
-      <button onClick={openCart} className="flex gap-5 hover:cursor-pointer">
+      <button
+        onClick={openCart}
+        aria-label={`Abrir carrinho, ${totalItems} ${totalItems === 1 ? "item" : "itens"}`}
+        className="flex items-center gap-3 transition-colors hover:cursor-pointer hover:text-purple-300"
+      >
         <div className="relative">
-          <FontAwesomeIcon className="h-7 w-7 mr-2" icon={faCartShopping} />
+          <FontAwesomeIcon className="h-6 w-6" icon={faCartShopping} />
 
-          <span className="absolute right-0 top-0 font-light -translate-y-4 translate-x-4 bg-purple-700 rounded-4xl px-2">
+          <span className="absolute -right-2.5 -top-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-semibold text-white ring-2 ring-black">
             {totalItems}
           </span>
         </div>

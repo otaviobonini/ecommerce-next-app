@@ -3,14 +3,35 @@
 /*
  * Design tokens da Faciliteei.
  * Use `brand` nas classes do Tailwind (bg-brand, text-brand, border-brand...)
- * em vez de azuis avulsos, pra cor de destaque ser trocável num lugar só.
+ * em vez de cores avulsas, pra cor de destaque ser trocável num lugar só.
+ * O roxo é o mesmo que já aparecia na busca, no contador do carrinho e no avatar.
  */
 @theme {
-  --color-brand: #2563eb; /* azul de ação (mesmo blue-600 já usado no admin) */
-  --color-brand-dark: #1d4ed8; /* hover/active */
+  --color-brand: #7e22ce; /* purple-700 */
+  --color-brand-dark: #6b21a8; /* hover/active */
+  --color-brand-soft: #f3e8ff; /* fundos claros de destaque */
+
+  /* nomes usados nas páginas de catálogo/categoria/mais vendidos */
+  --color-primary: var(--color-brand);
+  --color-muted-foreground: #6b7280;
+
+  --color-page: #ececeb;
 }
 
 body {
   font-family: var(--font-poppins), sans-serif;
-  background-color: rgb(236, 236, 235);
+  background-color: var(--color-page);
+}
+
+/* carrosséis horizontais sem a barra de rolagem do navegador */
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }

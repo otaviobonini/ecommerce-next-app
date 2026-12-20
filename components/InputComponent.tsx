@@ -48,15 +48,17 @@ export default function InputComponent() {
           onChange={(e) => handleChange(e)}
           value={text}
           placeholder="O que está buscando?"
-          className="bg-white placeholder:text-gray-500 text-black rounded-lg px-4 py-2 w-full"
+          className="w-full rounded-full border border-transparent bg-white py-2.5 pl-5 pr-14 text-black placeholder:text-gray-500 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/30"
+          aria-label="Buscar produtos"
+          autoComplete="off"
           type="text"
         />
 
         <label
           htmlFor="searchbar"
-          className="absolute right-3 text-purple-700 cursor-pointer"
+          className="absolute right-1.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-brand text-white transition-colors hover:bg-brand-dark"
         >
-          <FontAwesomeIcon className="h-5 w-5" icon={faMagnifyingGlass} />
+          <FontAwesomeIcon className="h-4 w-4" icon={faMagnifyingGlass} />
         </label>
       </div>
       <AnimatePresence>

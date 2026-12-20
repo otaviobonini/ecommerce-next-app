@@ -24,10 +24,10 @@ export default function LogoutButton() {
     return (
       <>
         <button
-          className="flex items-center hover:cursor-pointer gap-1"
+          className="flex items-center gap-2 transition-colors hover:cursor-pointer hover:text-purple-300"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <FontAwesomeIcon icon={faUser} />
+          <FontAwesomeIcon icon={faUser} className="h-5 w-5" />
           <span className="hidden sm:inline">Login</span>
         </button>
 
